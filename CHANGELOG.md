@@ -8,6 +8,26 @@ reads it dynamically and `swrm --version` prints it.
 
 Nothing yet.
 
+## [0.2.0] - 2026-12-01
+
+### Added
+
+- MIT license: `LICENSE` in the repo, `license = "MIT"` in `pyproject.toml`,
+  `license "MIT"` in the Homebrew formula.
+- `swrm help` quick-start guide is now grouped: **For humans** on top
+  (init/add/ls/dash/help), **For agents** below (claim/complete/link,
+  `--json` everywhere, `watch --json`, `serve` + `$KANBAN_URL`).
+- `AGENTS.md` with project instructions for agents working on this repo.
+
+### Fixed
+
+- `swrm dash`: Ctrl-C (or `c`) copies the selected card's id to the clipboard,
+  with a footer confirmation — re-landed in `swrm.py` after the `swrm` ->
+  `swrm.py` packaging migration had dropped it.
+- CLI surface is English-only: leftover Dutch placeholders (`naam`/`pad`/
+  `kleur`/`oud`/`nieuw`) in `boards`, `label` and `connector` usage strings
+  replaced with English.
+
 ## [0.1.0] - 2026-11-26
 
 First tagged release: multi-agent kanban CLI, live dash, leader-follower

@@ -28,7 +28,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = __version__ = "0.1.0"  # single source of truth; pyproject reads this attr
+VERSION = __version__ = "0.2.0"  # single source of truth; pyproject reads this attr
 
 STATUSES = ["todo", "ready", "doing", "done", "blocked", "archived"]
 ACTIVE_STATUSES = ["todo", "ready", "doing", "blocked"]
