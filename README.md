@@ -217,3 +217,7 @@ Single file: `swrm` (Python 3 stdlib only). Schema: `tasks`, `links`
 `logo.svg` (hive mark on dark tile, used above), `logo-mark.svg` (mark only,
 transparent), `logo-wordmark.svg` (mark + wordmark + tagline),
 `favicon.svg` / `favicon.ico` (16–256 px).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

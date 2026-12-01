@@ -7,6 +7,7 @@ name = "swarmboard"
 description = "CLI-first kanban board for agent swarms: one board, a live change feed, and multiple agents at once."
 readme = "README.md"
 requires-python = ">=3.9"
+license = "MIT"
 keywords = ["kanban", "agents", "cli", "swarm", "todo"]
 dynamic = ["version"]
 
