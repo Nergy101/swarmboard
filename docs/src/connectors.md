@@ -21,7 +21,7 @@ they can reuse the same interface.
   events (title, body, status) to the external system, then **pulls** external
   changes back onto the board. Conflict policy is **last-write-wins**; every
   applied pull change is logged in the event feed with actor
-  `connector:<naam>` so the history stays replayable.
+  `connector:<name>` so the history stays replayable.
 - **Idempotent & resumable**: cursors make every cycle safe to repeat; on
   error the cursor stays at the failing event and the next run retries.
   429/5xx/network errors get exponential backoff (honoring `Retry-After`).

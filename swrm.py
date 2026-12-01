@@ -435,7 +435,7 @@ def _linear_push_task(con, name, cfg, token, task, states, team_id, project_id):
         return "updated"
     if not team_id:
         raise ConnectorError("task without external_ref: creating Linear issues needs a team "
-                             "(`swrm connector add ... --key team=<key|naam|id>`)")
+                             "(`swrm connector add ... --key team=<key|name|id>`)")
     inp = {"teamId": team_id, "title": task["title"], "description": task["body"]}
     if project_id:
         inp["projectId"] = project_id
@@ -725,7 +725,7 @@ def cmd_boards(args):
             out(args, "", {"active": reg["active"], "boards": rows})
             return
         if not rows:
-            print("(no registered boards; add one with `swrm boards add <naam> <pad>`)")
+            print("(no registered boards; add one with `swrm boards add <name> <path>`)")
             return
         for r in rows:
             mark = "->" if r["active"] else "  "
@@ -733,7 +733,7 @@ def cmd_boards(args):
         return
     if action == "add":
         if not args.name or not args.path_or_new:
-            die("usage: swrm boards add <naam> <pad/naar/board.db>", 2)
+            die("usage: swrm boards add <name> <path/to/board.db>", 2)
         if args.name in reg["boards"]:
             die(f"board name taken: {args.name}", 1)
         path = os.path.abspath(args.path_or_new)
@@ -744,7 +744,7 @@ def cmd_boards(args):
         return
     if action == "rename":
         if not args.name or not args.path_or_new:
-            die("usage: swrm boards rename <oud> <nieuw>", 2)
+            die("usage: swrm boards rename <old> <new>", 2)
         if args.name not in reg["boards"]:
             die(f"unknown board: {args.name}", 1)
         if args.path_or_new in reg["boards"]:
@@ -759,7 +759,7 @@ def cmd_boards(args):
         return
     if action == "rm":
         if not args.name:
-            die("usage: swrm boards rm <naam>", 2)
+            die("usage: swrm boards rm <name>", 2)
         if args.name not in reg["boards"]:
             die(f"unknown board: {args.name}", 1)
         del reg["boards"][args.name]
@@ -854,7 +854,7 @@ def cmd_connector(args):
             except OSError as e:
                 die(f"cannot read token file: {e}", 1)
         if not token:
-            die("provide --token <token> or --token-file <pad>", 2)
+            die("provide --token <token> or --token-file <path>", 2)
         save_secret(args, args.name, token)
         out(args, f"stored token for connector '{args.name}' in connectors.secrets.json (mode 600)",
             {"connector": args.name})
@@ -1401,12 +1401,12 @@ def cmd_label(args):
         return
 
     if args.action == "color":
-        # accepts both `swrm label color <naam> <kleur>` and `... --color <kleur>`
+        # accepts both `swrm label color <name> <color>` and `... --color <color>`
         name, color = args.id, args.label
         if args.color is not None:
             color = args.color
         if not name:
-            die("usage: swrm label color <label> [<kleur>]  (kleur: "
+            die("usage: swrm label color <label> [<color>]  (color: "
                 + ", ".join(LABEL_COLORS) + "; empty clears)", 2)
         color = color or ""
         if color and color not in LABEL_COLORS:
