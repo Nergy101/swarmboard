@@ -1,2 +1,7 @@
 .kanban/
 __pycache__/
+# local agent-tooling artifacts, not project files
+.cursor/
+.opencode/
+.pi/
+.github/skills/
