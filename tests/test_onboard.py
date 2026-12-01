@@ -34,26 +34,26 @@ class OnboardingTestCase(unittest.TestCase):
 
     def test_init_shows_welcome_once(self):
         first = self.run_swrm("init")
-        self.assertIn("Quick start:", first.stdout)
+        self.assertIn("For humans:", first.stdout)
         self.assertIn("swrm dash", first.stdout)
         self.assertIn("swrm help", first.stdout)
         self.assertTrue(os.path.exists(self.marker))
         second = self.run_swrm("init")
         self.assertEqual(second.returncode, 0)
-        self.assertNotIn("Quick start:", second.stdout)
+        self.assertNotIn("For humans:", second.stdout)
 
     def test_init_json_prints_no_welcome_and_no_marker(self):
         p = self.run_swrm("init", "--json")
         data = json.loads(p.stdout)
         self.assertTrue(data["db"].endswith("board.db"))
-        self.assertNotIn("Quick start:", p.stdout)
+        self.assertNotIn("For humans:", p.stdout)
         self.assertFalse(os.path.exists(self.marker))
 
     def test_help_always_shows_guide(self):
         # help works even after the user is onboarded
         self.run_swrm("init")
         p = self.run_swrm("help")
-        self.assertIn("Quick start:", p.stdout)
+        self.assertIn("For humans:", p.stdout)
         self.assertIn("swrm help", p.stdout)
 
     def test_dash_once_piped_shows_no_welcome_and_no_marker(self):
@@ -61,7 +61,7 @@ class OnboardingTestCase(unittest.TestCase):
         self.assertFalse(os.path.exists(self.marker))
         p = self.run_swrm("dash", "--once")
         self.assertEqual(p.returncode, 0)
-        self.assertNotIn("Quick start:", p.stdout)
+        self.assertNotIn("For humans:", p.stdout)
         self.assertFalse(os.path.exists(self.marker),
                          "piped dash must not consume the welcome marker")
 

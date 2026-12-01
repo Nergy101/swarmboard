@@ -207,17 +207,26 @@ def _box(lines):
     return edge + "\n" + body + "\n" + edge
 
 
-QUICKSTEPS = [
+HUMAN_STEPS = [
     ("swrm init", "create the board database"),
     ('swrm add "first task"', "add a card"),
-    ("swrm claim --any", "atomically claim the best ready card"),
-    ('swrm complete <id> --summary "..."', "mark done (children auto-promote)"),
+    ("swrm ls / swrm board", "see the cards"),
     ("swrm dash", "live board in the terminal (q to quit)"),
     ("swrm help", "show this guide any time"),
 ]
+AGENT_STEPS = [
+    ("swrm claim --any", "atomically claim the best ready card"),
+    ('swrm complete <id> --summary "..."', "mark done (children auto-promote)"),
+    ("swrm link <id> --parent <pid>", "declare task dependencies"),
+    ("swrm watch --json", "live change feed for scripts"),
+    ("--json on every command", "machine-readable output; --actor names you"),
+    ("swrm serve + $KANBAN_URL", "leader-follower mode across PCs"),
+]
 GUIDE = _box([_brand_line(), ""]
-             + ["Quick start:"]
-             + [f"  {cmd:<37} {d}" for cmd, d in QUICKSTEPS]
+             + ["For humans:"]
+             + [f"  {cmd:<37} {d}" for cmd, d in HUMAN_STEPS]
+             + ["", "For agents:"]
+             + [f"  {cmd:<37} {d}" for cmd, d in AGENT_STEPS]
              + ["", "Docs: " + DOCS_URL,
                 "Full command reference: swrm --help (or the Commands page in the docs)"])
 
